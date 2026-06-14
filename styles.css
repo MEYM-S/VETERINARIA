@@ -1,0 +1,178 @@
+/* ==========================================================================
+   VARIABLES DE DISEÑO GLOBAL (PALETA DE COLORES REQUERIDA Y TIPOGRAFÍA)
+   ========================================================================== */
+:root {
+    --color-primary: #2C3E50;     /* Azul Oscuro - Identidad Principal */
+    --color-secondary: #18BC9C;   /* Turquesa - Acento de Acción / Botones */
+    --color-accent: #F39C12;      /* Naranja Cálido - Enfoques Visuales */
+    --color-bg-light: #F8F9FA;    /* Fondo Gris Claro Neutro */
+    --font-stack: Arial, Helvetica, sans-serif;
+    --transition-speed: 0.3s;
+}
+
+/* ==========================================================================
+   RESETEO BASE Y AJUSTES GLOBAL DE COMPATIBILIDAD Y RENDIMIENTO
+   ========================================================================== */
+html {
+    scroll-behavior: smooth; /* Desplazamiento nativo suave entre anclas */
+}
+
+body {
+    font-family: var(--font-stack);
+    color: var(--color-primary);
+    padding-top: 56px; /* Evita que el menú fijo tape el contenido superior */
+    overflow-x: hidden;
+    background-color: #FFFFFF;
+}
+
+/* Clases de Bootstrap Sobrescritas por Variables Personalizadas */
+.bg-primary { background-color: var(--color-primary) !important; }
+.bg-secondary { background-color: var(--color-secondary) !important; }
+.text-primary { color: var(--color-primary) !important; }
+.text-secondary { color: var(--color-secondary) !important; }
+
+/* ==========================================================================
+   COMPONENTES ESPECÍFICOS Y COMPORTAMIENTOS HOVER DE INTERFAZ
+   ========================================================================== */
+
+/* Animación y Transiciones Generales de Elementos Reactivos */
+.transition-all {
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+/* Efecto Escala y Sombra en Hover para Tarjetas de Servicios y Contacto */
+.custom-hover {
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+.custom-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+/* Botones con Cambio Dinámico de Color */
+.btn-secondary:hover {
+    background-color: #128f76 !important;
+    transform: scale(1.03);
+}
+.btn-primary:hover {
+    background-color: #1a252f !important;
+}
+
+/* Efectos de Navegación del Menú Fijo */
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color var(--transition-speed) ease;
+}
+.navbar-nav .nav-link:hover {
+    color: var(--color-secondary) !important;
+}
+
+/* Estilización Avanzada del Hero Banner (100% Ancho Real) */
+.hero-banner {
+    height: calc(100vh - 56px);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+}
+.max-width-600 {
+    max-width: 600px;
+}
+
+/* Ajustes Estrictos de Imágenes para Conservar Proporciones Visuales */
+.object-fit-cover {
+    object-fit: cover;
+}
+
+/* Estilos de Formulario Uniformes */
+.form-style:focus {
+    border-color: var(--color-secondary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(24, 188, 156, 0.25) !important;
+}
+
+/* Enlaces de Redes Sociales en Footer */
+.hover-secondary:hover {
+    color: var(--color-secondary) !important;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   SECCIÓN DE CLIENTES: BORDES ARCOÍRIS ANIMADOS Y EFECTOS PARTICULARES
+   ========================================================================== */
+
+/* Animación del Borde Tipo Arcoíris mediante Degradado Rotativo */
+@keyframes rainbowBorder {
+    0% { border-color: #18BC9C; }
+    33% { border-color: #F39C12; }
+    66% { border-color: #E74C3C; }
+    100% { border-color: #18BC9C; }
+}
+
+.border-rainbow {
+    border: 3px solid var(--color-secondary);
+    animation: rainbowBorder 6s linear infinite;
+}
+
+/* Animación de Latido de Corazón Clínico para Imágenes de Perfil de Clientes */
+@keyframes heartbeatAnimation {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.08); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    70% { transform: scale(1); }
+}
+
+.img-heartbeat {
+    border: 3px solid var(--color-primary);
+    animation: heartbeatAnimation 2.5s infinite ease-in-out;
+    display: block;
+    object-fit: cover;
+}
+
+/* Controles de Navegación del Carrusel Fuera del Bloque Central */
+.custom-carousel-btn {
+    width: 45px;
+    height: 45px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    opacity: 1;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+.custom-carousel-btn:hover {
+    background-color: var(--color-bg-light);
+    transform: translateY(-50%) scale(1.1);
+    opacity: 1;
+}
+.carousel-control-prev.custom-carousel-btn {
+    left: -20px;
+}
+.carousel-control-next.custom-carousel-btn {
+    right: -20px;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES - RESPONSIVIDAD ADAPTATIVA AVANZADA
+   ========================================================================== */
+@media (max-width: 1200px) {
+    /* Desplaza los controles del carrusel hacia adentro en pantallas medianas para evitar desbordamiento */
+    .carousel-control-prev.custom-carousel-btn { left: 5px; }
+    .carousel-control-next.custom-carousel-btn { right: 5px; }
+}
+
+@media (max-width: 768px) {
+    .hero-banner h1 {
+        font-size: 2rem !important;
+    }
+    .hero-banner p {
+        font-size: 1rem !important;
+    }
+    .custom-carousel-btn {
+        display: none; /* Oculta flechas en móvil para usar el control táctil nativo de Bootstrap */
+    }
+    body {
+        padding-top: 56px;
+    }
+}
